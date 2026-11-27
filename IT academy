@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeCraft Academy — IT Academy</title>
+  <style>
+    :root {
+      --bg: #080a0f;
+      --surface: #0f131c;
+      --card: #151b28;
+      --card-hover: #1b2233;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(129, 140, 248, 0.45);
+      --text: #f3f6fc;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-2: #06b6d4;
+      --success: #10b981;
+      --radius: 18px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    [data-theme="light"] {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --card: #ffffff;
+      --card-hover: #f8fafc;
+      --border: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(79, 70, 229, 0.45);
+      --text: #0f172a;
+      --muted: #475569;
+      --shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .glow-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background:
+        radial-gradient(600px circle at 15% 10%, rgba(99, 102, 241, 0.16), transparent 60%),
+        radial-gradient(520px circle at 85% 15%, rgba(6, 182, 212, 0.13), transparent 60%);
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 78%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.95rem;
+      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.62rem 1.1rem;
+      border-radius: 11px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #4f46e5);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(99, 102, 241, 0.3);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: var(--card);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border-strong);
+      background: var(--card-hover);
+    }
+
+    .hero {
+      padding: 4.5rem 0 3rem;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.14);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      color: #a5b4fc;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 1.3rem;
+    }
+
+    [data-theme="light"] .badge {
+      color: #4338ca;
+      background: rgba(99, 102, 241, 0.1);
+    }
+
+    .dot-live {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 10px var(--success);
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 3.6rem);
+      font-weight: 850;
+      line-height: 1.12;
+      letter-spacing: -0.035em;
+      max-width: 19ch;
+      margin: 0 auto 1.1rem;
+    }
+
+    .grad {
+      background: linear-gradient(90deg, #818cf8, #22d3ee, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 62ch;
+      margin: 0 auto 2rem;
+      font-size: 1.05rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin: 3rem 0;
+    }
+
+    .metric-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      text-align: left;
+    }
+
+    .metric-val {
+      font-size: 1.7rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .metric-lbl {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 0.2rem;
+    }
+
+    section {
+      padding: 3.5rem 0;
+    }
+
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .sec-head h2 {
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .sec-head p {
+      color: var(--muted);
+      max-width: 48ch;
+      font-size: 0.95rem;
+    }
+
+    .filters {
+      display: inline-flex;
+      gap: 0.4rem;
+      padding: 0.35rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      margin-bottom: 1.4rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 0.5rem 0.95rem;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.15rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      background: var(--card-hover);
+    }
+
+    .course-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .level-tag {
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.14);
+      color: #a5b4fc;
+      font-weight: 600;
+    }
+
+    [data-theme="light"] .level-tag {
+      color: #4338ca;
+      background: rgba(99, 102, 241, 0.1);
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .syllabus {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 0.75rem;
+    }
+
+    .syllabus li::before {
+      content: "✓ ";
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+
+    .duration {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .split-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .calc-row {
+      margin: 1rem 0 1.25rem;
+    }
+
+    .calc-row label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .roi-result {
+      padding: 1rem;
+      border-radius: 13px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .roi-big {
+      font-size: 1.45rem;
+      font-weight: 850;
+      color: var(--success);
+    }
+
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 0.8rem;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    select {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--accent);
+    }
+
+    .status-msg {
+      font-size: 0.86rem;
+      color: var(--success);
+      min-height: 1.2rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0;
+      margin-top: 2rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 900px) {
+      .metrics {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .grid-3,
+      .split-box {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .metrics {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow-bg"></div>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-mark">C</span>
+        <span>CodeCraft Academy</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#courses">Kurslar</a>
+        <a href="#method">O‘qitish tizimi</a>
+        <a href="#enroll">Ro‘yxatdan o‘tish</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeBtn" class="btn btn-ghost" aria-label="Tema">🌓</button>
+        <a href="#enroll" class="btn btn-primary">Kursga yozilish</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="badge">
+        <span class="dot-live"></span>
+        <span>Yangi guruhlarga qabul ochiq • Amaliy loyihalar bilan</span>
+      </div>
+      <h1>Noldan <span class="grad">kuchli IT mutaxassis</span> darajasigacha</h1>
+      <p>
+        CodeCraft Academy — zamonaviy dasturlash tillari, amaliy loyihalar va mentorlik yordamida
+        haqiqiy muhandislik ko‘nikmalarini shakllantiruvchi o‘quv platformasi.
+      </p>
+      <div class="hero-cta">
+        <a href="#courses" class="btn btn-primary">Kurslarni tanlash</a>
+        <a href="#enroll" class="btn btn-ghost">Bepul konsultatsiya</a>
+      </div>
+
+      <div class="metrics">
+        <div class="metric-card">
+          <div class="metric-val">6+</div>
+          <div class="metric-lbl">Asosiy dasturlash yo‘nalishlari</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">75%</div>
+          <div class="metric-lbl">Amaliy kod yozish va loyihalar</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">1:1</div>
+          <div class="metric-lbl">Kod tahlili va mentor yordami</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">GitHub</div>
+          <div class="metric-lbl">Tayyor portfolio loyihalari</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="courses">
+      <div class="sec-head">
+        <div>
+          <h2>O‘quv yo‘nalishlari</h2>
+          <p>Maqsadingizga mos yo‘nalishni tanlang va o‘quv dasturi bilan tanishing.</p>
+        </div>
+      </div>
+
+      <div class="filters" role="tablist">
+        <button class="filter-btn active" data-track="all">Barchasi</button>
+        <button class="filter-btn" data-track="web">Web & Frontend</button>
+        <button class="filter-btn" data-track="backend">Backend & Python</button>
+        <button class="filter-btn" data-track="mobile">Android & Systems</button>
+      </div>
+
+      <div class="grid-3" id="coursesGrid"></div>
+    </section>
+
+    <section id="method">
+      <div class="sec-head">
+        <div>
+          <h2>Bizning o‘qitish tizimi</h2>
+          <p>Nazariya ortidan darhol amaliyot va GitHub’da real loyihalar.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div>
+            <h3>Bosqichma-bosqich amaliyot</h3>
+            <p>Har bir mavzu mustaqil mashqlar va kichik modullar bilan mustahkamlanadi.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <h3>Portfolio va Git workflow</h3>
+            <p>Barcha loyihalar tartibli struktura va GitHub repozitoriyalari ko‘rinishida yig‘iladi.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <h3>Mentorlik va code review</h3>
+            <p>Xatolar sababi tushuntiriladi, kod sifati va arxitekturasi bo‘yicha aniq tavsiyalar beriladi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="enroll">
+      <div class="split-box">
+        <div class="card">
+          <div>
+            <h3>O‘rganish vaqti kalkulyatori</h3>
+            <p>Haftalik bo‘sh vaqtingizga qarab kursni qancha muddatda ishonchli yakunlashingizni ko‘ring.</p>
+
+            <div class="calc-row">
+              <label>
+                <span>Haftada ajratadigan soatingiz</span>
+                <span id="hoursVal">10 soat</span>
+              </label>
+              <input type="range" id="hoursRange" min="4" max="30" value="10" />
+            </div>
+
+            <div class="calc-row">
+              <label>
+                <span>Kurs hajmi (jami soat)</span>
+                <span id="totalHoursVal">120 soat</span>
+              </label>
+              <input type="range" id="totalHoursRange" min="60" max="240" step="20" value="120" />
+            </div>
+          </div>
+
+          <div class="roi-result">
+            <div>
+              <div style="font-size:0.82rem; color:var(--muted);">Taxminiy davomiylik</div>
+              <div style="font-size:0.85rem; color:var(--muted);">Muntazam mashg‘ulot bilan</div>
+            </div>
+            <div class="roi-big" id="weeksResult">~3 oy</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>Kursga ro‘yxatdan o‘tish</h3>
+            <p>Ma’lumotlaringizni qoldiring — mentorimiz siz bilan bog‘lanib, mos guruhni tanlashga yordam beradi.</p>
+
+            <form class="form-grid" id="enrollForm">
+              <input type="text" id="studentName" placeholder="Ism va familiyangiz" required />
+              <input type="tel" id="studentPhone" placeholder="Telefon raqamingiz (+998 ...)" required />
+              <select id="studentCourse" required>
+                <option value="Frontend & Web UI">Frontend & Web UI (HTML, CSS, JS)</option>
+                <option value="Python & FastAPI Backend">Python & FastAPI Backend</option>
+                <option value="Android (Kotlin)">Android (Kotlin)</option>
+                <option value="Java & C++ Core">Java & C++ Core</option>
+              </select>
+              <button type="submit" class="btn btn-primary">Ariza yuborish</button>
+              <div class="status-msg" id="enrollStatus"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+      <span>© 2026 CodeCraft Academy — IT Academy Project</span>
+      <span>HTML5 • CSS3 • Vanilla JS</span>
+    </div>
+  </footer>
+
+  <script>
+    const COURSES = [
+      {
+        title: "Frontend & Web UI",
+        track: "web",
+        level: "Boshlang‘ich",
+        duration: "3 oy",
+        desc: "Semantik HTML5, zamonaviy CSS3 (Grid, Flexbox, tema tizimi) va interaktiv JavaScript.",
+        points: ["Responsive sahifalar va UI komponentlar", "Interaktiv formalar va lokal ma'lumotlar", "GitHub Pages’da loyihalarni joylash"]
+      },
+      {
+        title: "Python & FastAPI Backend",
+        track: "backend",
+        level: "O‘rta",
+        duration: "3.5 oy",
+        desc: "REST API yaratish, ma'lumotlar validatsiyasi, servis arxitekturasi va asinxron vazifalar.",
+        points: ["Pydantic modellar va CRUD endpointlar", "Filtrlash, qidiruv va xatolarni boshqarish", "Modulli servis qatlami"]
+      },
+      {
+        title: "Android (Kotlin)",
+        track: "mobile",
+        level: "Boshlang‘ich / O‘rta",
+        duration: "4 oy",
+        desc: "Kotlin asoslari, OOP tamoyillari (`abstract`, `open`, ko‘rinish modifikatorlari) va Android ilovalar.",
+        points: ["Klasslar, merosxo‘rlik va kolleksiyalar", "Activity va interfeys elementlari", "Toza va kengayuvchan kod tuzilmasi"]
+      },
+      {
+        title: "Java & Ko‘p oqimli tizimlar",
+        track: "mobile",
+        level: "O‘rta",
+        duration: "3 oy",
+        desc: "Qat'iy tiplash, `enum`, interfeyslar va navbat/ishchi oqimlari bilan ishlash.",
+        points: ["Obyekt-yo‘naltirilgan loyihalash", "Ustuvorlik navbatlari va holat boshqaruvi", "Xatolarni xavfsiz qayta ishlash"]
+      },
+      {
+        title: "C++20 & Algoritmik fikrlash",
+        track: "mobile",
+        level: "O‘rta",
+        duration: "3 oy",
+        desc: "Xotira va resurslarni boshqarish, STL konteynerlari va yuqori unumdorlikli modullar.",
+        points: ["Strukturalar, shablonlar va xavfsiz oqimlar", "Kompilyatsiya va optimallashtirish asoslari", "Algoritmik va tizimli masalalar"]
+      },
+      {
+        title: "Git, GitHub & Loyiha yuritish",
+        track: "web",
+        level: "Barcha uchun",
+        duration: "1 oy",
+        desc: "Repozitoriyalarni to‘g‘ri nomlash, visibility sozlamalari, commitlar va portfolio yig‘ish.",
+        points: ["Public / Private sozlamalar va filtrlar", "Nomni o‘zgartirish va remote manzillar", "Tartibli README va loyiha tuzilmasi"]
+      }
+    ];
+
+    const coursesGrid = document.getElementById("coursesGrid");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+
+    function renderCourses(track) {
+      const list = track === "all" ? COURSES : COURSES.filter((c) => c.track === track);
+      coursesGrid.innerHTML = list
+        .map(
+          (c) => `
+          <article class="card">
+            <div>
+              <div class="course-meta">
+                <span>${c.track.toUpperCase()}</span>
+                <span class="level-tag">${c.level}</span>
+              </div>
+              <h3>${c.title}</h3>
+              <p>${c.desc}</p>
+              <ul class="syllabus">
+                ${c.points.map((p) => `<li>${p}</li>`).join("")}
+              </ul>
+            </div>
+            <div class="card-footer">
+              <span class="duration">Davomiyligi: ${c.duration}</span>
+              <a href="#enroll" class="btn btn-ghost" style="padding:0.4rem 0.75rem; font-size:0.82rem;">Tanlash</a>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderCourses(btn.dataset.track);
+      });
+    });
+
+    renderCourses("all");
+
+    const hoursRange = document.getElementById("hoursRange");
+    const totalHoursRange = document.getElementById("totalHoursRange");
+    const hoursVal = document.getElementById("hoursVal");
+    const totalHoursVal = document.getElementById("totalHoursVal");
+    const weeksResult = document.getElementById("weeksResult");
+
+    function updateTimeline() {
+      const weekly = Number(hoursRange.value);
+      const total = Number(totalHoursRange.value);
+      hoursVal.textContent = `${weekly} soat`;
+      totalHoursVal.textContent = `${total} soat`;
+      const weeks = Math.max(1, Math.ceil(total / weekly));
+      const months = (weeks / 4.3).toFixed(1).replace(".0", "");
+      weeksResult.textContent = `~${months} oy (${weeks} hafta)`;
+    }
+
+    hoursRange.addEventListener("input", updateTimeline);
+    totalHoursRange.addEventListener("input", updateTimeline);
+    updateTimeline();
+
+    const themeBtn = document.getElementById("themeBtn");
+    themeBtn.addEventListener("click", () => {
+      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+    });
+
+    const enrollForm = document.getElementById("enrollForm");
+    const enrollStatus = document.getElementById("enrollStatus");
+    enrollForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("studentName").value.trim();
+      const course = document.getElementById("studentCourse").value;
+      enrollStatus.textContent = `Rahmat, ${name}! "${course}" kursi bo‘yicha arizangiz qabul qilindi.`;
+      enrollForm.reset();
+    });
+  </script>
+</body>
+</html>
